@@ -1,4 +1,9 @@
-LiteX cores Ecosystem
+# LiteX Cores Ecosystem
+
+Welcome to the LiteX Cores Ecosystem, a comprehensive repository of diverse hardware-oriented cores designed to meet your development needs. From Dynamic RAM control with LiteDRAM, Ethernet capabilities with LiteEth, to PCIe support with LitePCIe, we offer a wide array of tools.
+
+Our ecosystem also includes LiteSATA, LiteSDCard, LiteICLink, LiteJESD204B, LiteSPI, LiteHyperBus, and LiteScope, each serving specialized functions. To understand more about each core's build status, supported standards, and hardware compatibility, please refer to the tables below. Your journey into efficient and advanced hardware development starts here!
+
 
 | **[LiteDRAM](http://github.com/enjoy-digital/litedram)** | |
 | ----------------------|-------------------------------------------------------------------------------|
