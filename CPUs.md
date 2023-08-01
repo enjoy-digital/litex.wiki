@@ -16,6 +16,14 @@ Currently the supported Soft CPUs are:
 
 *   [`vexriscv`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/vexriscv) -- an [FPGA Friendly RISC V core by SpinalHDL](https://github.com/SpinalHDL/VexRiscv), implementing the `rv32im` instruction set (hardware multiply optional)
 
+*   [`naxriscv`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/naxriscv) -- TODO
+
+*   [`femtorv`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/femtorv) -- TODO
+
+*   [`firev`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/firev) -- TODO
+
+*   [`microwatt`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/microwatt) -- TODO
+
 *   [`minerva`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/minerva) -- a CPU core that currently implements the RISC-V RV32I instruction set with its microarchitecture described in plain Python code using the [nMigen toolbox](https://github.com/m-labs/nmigen).
 
 *   [`rocket`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/rocket) -- [Rocket Chip](https://github.com/chipsalliance/rocket-chip), a configurable, fully featured, 64-bit `rv64imafdc` capable core.
