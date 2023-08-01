@@ -16,6 +16,10 @@ When it comes to real-time operating systems (RTOS), LiteX has you covered with 
 - [NuttX](https://github.com/apache/nuttx)
 - [Zephyr](https://github.com/zephyrproject-rtos/zephyr)
 
+## MicroPython
+LiteX supports MicroPython, a lean version of Python 3 designed for microcontrollers and constrained systems. This offers developers the simplicity of Python, ideal for systems where a full OS might be excessive.
+- [MicroPython](https://github.com/litex-hub/micropython)
+
 ## Linux
 For more sophisticated applications, you can take advantage of LiteX's support for the Linux operating system. With Linux's extensive software ecosystem, you'll have access to a wide range of tools, libraries, and services.
 - [Linux-on-LiteX-VexRiscv](https://github.com/litex-hub/linux-on-litex-vexriscv)
