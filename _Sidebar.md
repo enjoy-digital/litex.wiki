@@ -19,7 +19,7 @@
   * [Host Bridges-_TODO_](Host-Bridges)
   * [Build Backends-_TODO_](Build-Backends)
   * [SoC Builder-_TODO_](SoC-builder)
-  * [SoC Simulator-_TODO_](SoC-Simulator)
+  * [SoC Simulator](SoC-Simulator)
   * [SoC Documentation](SoC-Documentation)
   * [FPGA/SPI Flash programmers](FPGA-and-SPI-Flash-programmers)
 * How to
