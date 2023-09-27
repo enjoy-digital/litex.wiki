@@ -12,7 +12,7 @@ For details, see [the official webpage](http://renode.io).
 
 First, build your LiteX platform with `--csr-json csr.json` switch, e.g.:
 
-    python3 -m litex_boards.targets.digilent_arty.py --cpu-type vexriscv --with-ethernet --csr-json csr.json
+    python3 -m litex_boards.targets.digilent_arty --cpu-type vexriscv --with-ethernet --csr-json csr.json
 
 Now, use the generated configuration file as an input for `litex_json2renode.py`:
 
