@@ -16,10 +16,7 @@ First, build your LiteX platform with `--csr-json csr.json` switch, e.g.:
 
 Now, use the generated configuration file as an input for `litex_json2renode.py`:
 
-    ./litex_json2renode.py csr.json \
-        --resc litex.resc \
-        --repl litex.repl
-        --bios-binary soc_ethernetsoc_arty/software/bios/bios.bin
+    litex_json2renode csr.json --resc litex.resc --repl litex.repl --bios-binary soc_ethernetsoc_arty/software/bios/bios.bin
 
 This will generate two files:
 
