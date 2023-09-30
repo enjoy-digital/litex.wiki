@@ -23,13 +23,17 @@ This will generate two files:
 * `litex.repl` - platform definition file, containing information about all the peripherals and their configuration,
 * `litex.resc` - Renode script file, allowing to easily run the simulation of the generated platform.
 
-Finally, you can run the simulation by executing the command:
+You can load the simulation by executing the command:
 
     renode litex.resc
 
+Finally, in the Renode terminal window execute the start (or s) command to boot the bios
+
+    start
+
 ### Additional options
 
-The script provides additional options. To discover them and get more informations execute:
+The script provides additional options. To discover them and get more information:
 
     ./litex_json2renode.py --help
 
