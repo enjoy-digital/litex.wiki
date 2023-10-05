@@ -2,8 +2,28 @@ Being able to easily read/write the addressable space of the SoC from a Host PC 
 
 <p align="center"><img src="https://user-images.githubusercontent.com/1450143/100260325-90990e80-2f49-11eb-8f6d-c485940b7d9e.png"></p>
 
+# Add a UARTBone bridge to your SoC serial console:
+The easiest way to add a UARTBone bridge to a SoC is to add it to the existing serial port. For example with digilent_arty:
+```
+$ python3 -m litex_boards.targets.digilent_arty --uart-name=crossover+uartbone --build --load --csr-csv csr.csv
+```
+
+Once your bitstream is built and loaded to the board, start *litex_server* in UART mode:
+```
+$ litex_server --uart --uart-port=/dev/ttyUSB0
+```
+
+Console communication to the board is still available as follows (assumes a csr file for the board named `csr.csv` is in the current directory):
+```
+$ litex_term crossover
+```
+Alternately, for a csr file with a different name:
+```
+$ litex_term crossover --csr-csv path/to/board_csr.csv
+```
+
 # Add a UARTBone bridge to your SoC:
-The easiest way to add a UARTBone bridge to a SoC is to use an unused UART of your FPGA board. If your platform file already has a an unused UART you can just use it, otherwise you can simply add UART pins to your Platform file by adapting the following template:
+Another easy way to add a UARTBone bridge to a SoC is to use an unused UART of your FPGA board. If your platform file already has a an unused UART you can just use it, otherwise you can simply add UART pins to your Platform file by adapting the following template:
 ```python3
    ("serial_debug", 0,
         Subsignal("tx", Pins("XY")),
@@ -26,8 +46,6 @@ Once your bitstream is built and loaded to the board, start *litex_server* in UA
 ```
 $ litex_server --uart --uart-port=/dev/ttyUSBX
 ```
-
-
 
 # Add a JTAG bridge to your SoC:
 
