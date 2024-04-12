@@ -93,6 +93,7 @@ The following example **targets a Digilent Arty board** but can easily be adapte
 To set up JTAG debugging, you first need to update your SoC configuration to expose JTAG pins through one of the PMOD connectors on the Arty board. This is accomplished by adding a new PMOD extension to your SoC configuration and wiring it up to the JTAG interface of the CPU.
 
 ```python3
+from litex.build.generic_platform import Subsignal, Pins, IOStandard
 # Add the JTAG PMOD extension to the FPGA platform
 soc.platform.add_extension([
     ("pmod_jtag", 0,
@@ -193,6 +194,9 @@ soc.comb += [
     soc.cpu.jtag_shift.eq(jtag.shift),
     soc.cpu.jtag_update.eq(jtag.update),
     soc.cpu.jtag_clk.eq(jtag.tck),
+    soc.cpu.jtag_tdi.eq(jtag.tdi),
+    soc.cpu.jtag_enable.eq(True),
+    jtag.tdo.eq(soc.cpu.jtag_tdo),
 ]
 ```
 
