@@ -203,7 +203,7 @@ Compile and load the gateware/firmware onto the FPGA with the JTAG debugging fea
 
 ### Setting up OpenOCD
 
-Configure OpenOCD to interface with the FPGA using the appropriate configuration files for the Digilent JTAG-HS2.
+Configure OpenOCD to interface with the FPGA using the appropriate configuration files for the Digilent onboard interface.
 
 Interface configuration (`digilent_arty.cfg`):
 ```cfg
