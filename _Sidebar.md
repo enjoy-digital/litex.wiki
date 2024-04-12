@@ -32,7 +32,7 @@
   * [Load application code the CPU(s)](Load-Application-Code-To-CPU)
   * [Use Host Bridges to control/debug a SoC](Use-Host-Bridge-to-control-debug-a-SoC)
   * [Use LiteScope to debug a SoC](Use-LiteScope-To-Debug-A-SoC)
-  * [JTAG/GDB Debugging with VexRiscv CPU](Use-GDB-with-VexRiscv-CPU)
+  * [JTAG/GDB Debugging with VexRiscv CPU](JTAG-GDB-Debugging-with-VexRiscv-CPU)
   * [JTAG/GDB Debugging with VexRiscv-SMP, NaxRiscv and VexiiRiscv CPUs](JTAG-GDB-Debugging-with-VexRiscv-SMP-NaxRiscv-VexiiRiscv-CPUs)
   * [Document a SoC](Document-a-SoC)
 * How to (Advanced)
