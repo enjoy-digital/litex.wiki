@@ -75,15 +75,13 @@ riscv64-unknown-elf-gdb demo/demo.elf
 
 **Note**: You may encounter timeouts and slow command executions; adjusting GDB's set remotetimeout may be necessary.
 
-## Debugging on Physical Hardware
-
-### External JTAG Setup
+## Debugging on Physical Hardware with an external USB/JTAG cable
 
 For debugging on actual hardware, such as an FPGA board, you can expose JTAG pins and connect them to an external USB-to-JTAG adapter. This method involves specifying JTAG pins on the FPGA and routing them to accessible connectors.
 
 The following example **targets a Digilent Arty board** but can easily be adapted to other hardware:
 
-#### Preparing the Target Hardware
+### Preparing the Target Hardware
 
 To set up JTAG debugging, you first need to update your SoC configuration to expose JTAG pins through one of the PMOD connectors on the Arty board. This is accomplished by adding a new PMOD extension to your SoC configuration and wiring it up to the JTAG interface of the CPU.
 
@@ -112,14 +110,14 @@ soc.platform.add_platform_command("create_clock -name jtag_tck -period 20.0 [get
 soc.platform.add_false_path_constraints(soc.crg.cd_sys.clk, jtag.tck)
 ```
 
-#### Build and Load the Gateware
+### Build and Load the Gateware
 
 Compile and load the gateware/firmware onto the FPGA with the JTAG debugging features enabled. This step ensures that the FPGA is correctly programmed and ready for JTAG interaction.
 
 ```bash
 ./digilent_arty.py --cpu-type=vexriscv_smp --with-rvc --with-privileged-debug --hardware-breakpoints 4 --jtag-tap --build --load
 ```
-#### Setting up OpenOCD
+### Setting up OpenOCD
 
 Configure OpenOCD to interface with the FPGA using the appropriate configuration files for the Digilent JTAG-HS2.
 
@@ -163,7 +161,7 @@ Run OpenOCD with the specified configurations:
 openocd -f digilent-hs2.cfg -f riscv_jtag_tunneled.tcl
 ```
 
-#### Connecting GDB for Debugging
+### Connecting GDB for Debugging
 
 Finally, connect GDB to the OpenOCD server to start debugging the FPGA. Use the following commands to initiate a GDB session targeting the remote JTAG interface:
 
@@ -171,7 +169,8 @@ Finally, connect GDB to the OpenOCD server to start debugging the FPGA. Use the 
 gdb-multiarch -q demo/demo.elf -ex "target extended-remote localhost:3333"
 ```
 
-This setup allows for detailed inspection and control of the FPGA's operation via GDB, providing a powerful toolset for hardware debugging!
+
+
 
 
 
