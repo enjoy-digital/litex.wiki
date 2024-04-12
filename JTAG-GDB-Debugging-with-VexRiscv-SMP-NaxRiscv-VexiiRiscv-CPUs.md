@@ -190,7 +190,8 @@ soc.comb += [
     soc.cpu.jtag_capture.eq(jtag.capture),
     soc.cpu.jtag_shift.eq(jtag.shift),
     soc.cpu.jtag_update.eq(jtag.update),
-    soc.cpu.jtag_clk.eq(jtag
+    soc.cpu.jtag_clk.eq(jtag),
+]
 ```
 
 ### Build and Load the Gateware
