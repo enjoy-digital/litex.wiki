@@ -169,12 +169,88 @@ Finally, connect GDB to the OpenOCD server to start debugging the FPGA. Use the 
 gdb-multiarch -q demo/demo.elf -ex "target extended-remote localhost:3333"
 ```
 
+## Debugging on Physical Hardware directly though BSCANE2 JTAG primitive
 
+Want to go even further an external USB/JTAG cable, we also got you covered :)
 
+Using BSCANE2, a built-in JTAG capability of some Xilinx FPGAs, eliminates the need for external wiring. BSCANE2 integrates the JTAG functionality internally, providing a direct interface for debugging tools without consuming physical I/O pins:
 
+### Preparing the Target Hardware
 
+```
+from litex.soc.cores.jtag import XilinxJTAG
+soc.jtag = jtag = XilinxJTAG(XilinxJTAG.get_primitive(soc.platform.device), chain=4)
+soc.comb += [
+    soc.cpu.jtag_reset.eq(jtag.reset),
+    soc.cpu.jtag_capture.eq(jtag.capture),
+    soc.cpu.jtag_shift.eq(jtag.shift),
+    soc.cpu.jtag_update.eq(jtag.update),
+    soc.cpu.jtag_clk.eq(jtag
+```
 
+### Build and Load the Gateware
 
+Compile and load the gateware/firmware onto the FPGA with the JTAG debugging features enabled. This step ensures that the FPGA is correctly programmed and ready for JTAG interaction.
 
+```bash
+./digilent_arty.py --cpu-type=vexriscv_smp --with-rvc  --with-privileged-debug --hardware-breakpoints 4 --build --load
+```
 
+### Setting up OpenOCD
 
+Configure OpenOCD to interface with the FPGA using the appropriate configuration files for the Digilent JTAG-HS2.
+
+Interface configuration (`digilent_arty.cfg`):
+```cfg
+# SPDX-FileCopyrightText: 2023 "Everybody"
+#
+# SPDX-License-Identifier: MIT
+
+adapter driver ftdi
+ftdi_vid_pid 0x0403 0x6010
+ftdi_channel 0
+ftdi_layout_init 0x00e8 0x60eb
+ftdi_tdo_sample_edge falling
+
+reset_config none
+adapter speed 5000
+
+source [find cpld/xilinx-xc7.cfg]
+source [find cpld/jtagspi.cfg]
+
+set TAP_NAME xc7.tap
+```
+
+RISC-V JTAG configuration (`riscv_jtag_tunneled.tcl`):
+
+```tcl
+# SPDX-FileCopyrightText: 2023 "Everybody"
+#
+# SPDX-License-Identifier: MIT
+
+set _CHIPNAME riscv
+set _TARGETNAME $_CHIPNAME.cpu
+
+target create $_TARGETNAME.0 riscv -chain-position $TAP_NAME
+riscv use_bscan_tunnel 6 1
+#riscv set_bscan_tunnel_ir 0x23  #In riscv-openocd upstream
+
+init
+halt
+
+echo "Ready for Remote Connections"
+```
+
+Run OpenOCD with the specified configurations:
+
+```bash
+openocd -f digilent_arty.cfg -f riscv_jtag_tunneled.tcl
+```
+
+### Connecting GDB for Debugging
+
+Finally, connect GDB to the OpenOCD server to start debugging the FPGA. Use the following commands to initiate a GDB session targeting the remote JTAG interface:
+
+```bash
+gdb-multiarch -q demo/demo.elf -ex "target extended-remote localhost:3333"
+```
