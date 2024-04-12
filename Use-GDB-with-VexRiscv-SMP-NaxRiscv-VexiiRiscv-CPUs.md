@@ -2,6 +2,11 @@
 
 This guide explores how to leverage JTAG debugging with LiteX for RISC-V CPUs such as VexRiscv-SMP, NaxRiscv or future VexiiRiscv CPUs which are commonly used within LiteX SoCs/projects. We'll look at setting up JTAG for both simulations and physical hardware implementations, using exposed/external JTAG IO pins but also internal features like BSCANE2 on Xilinx FPGAs.
 
+- [GDB with RISC-V](#gdb-with-risc-v)
+- [Debugging in LiteX Simulation](#debugging-in-litex-simulation)
+- [Debugging on Physical Hardware with an External USB/JTAG Cable](#debugging-on-physical-hardware-with-an-external-usbjtag-cable)
+- [Debugging on Physical Hardware Directly Through BSCANE2 JTAG Primitive](#debugging-on-physical-hardware-directly-through-bscane2-jtag)
+
 ## GDB with RISC-V
 
 GNU Debugger (GDB) is a powerful tool for debugging programs written in C, C++, and other languages. For RISC-V CPUs, GDB allows developers to control the execution of their program, inspect memory and register states, and perform other critical debugging tasks. GDB interacts with RISC-V through a debugging interface which can be supported via JTAG, enabling step-by-step execution and real-time inspection of the processor state.
@@ -85,7 +90,7 @@ The following example **targets a Digilent Arty board** but can easily be adapte
 
 To set up JTAG debugging, you first need to update your SoC configuration to expose JTAG pins through one of the PMOD connectors on the Arty board. This is accomplished by adding a new PMOD extension to your SoC configuration and wiring it up to the JTAG interface of the CPU.
 
-```python
+```python3
 # Add the JTAG PMOD extension to the FPGA platform
 soc.platform.add_extension([
     ("pmod_jtag", 0,
@@ -177,7 +182,7 @@ Using BSCANE2, a built-in JTAG capability of some Xilinx FPGAs, eliminates the n
 
 ### Preparing the Target Hardware
 
-```
+```python3
 from litex.soc.cores.jtag import XilinxJTAG
 soc.jtag = jtag = XilinxJTAG(XilinxJTAG.get_primitive(soc.platform.device), chain=4)
 soc.comb += [
