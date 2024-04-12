@@ -2,6 +2,8 @@
 
 This guide explores how to leverage JTAG debugging with LiteX for RISC-V CPUs such as VexRiscv-SMP, NaxRiscv or future VexiiRiscv CPUs which are commonly used within LiteX SoCs/projects. We'll look at setting up JTAG for both simulations and physical hardware implementations, using exposed/external JTAG IO pins but also internal features like BSCANE2 on Xilinx FPGAs.
 
+![](https://github.com/enjoy-digital/litex/assets/1450143/9a652208-58c2-4c96-8ba7-d8330c1b6a54)
+
 - [GDB with RISC-V](#gdb-with-risc-v)
 - [Debugging in LiteX Simulation](#debugging-in-litex-simulation)
 - [Debugging on Physical Hardware with an External USB/JTAG Cable](#debugging-on-physical-hardware-with-an-external-usbjtag-cable)
