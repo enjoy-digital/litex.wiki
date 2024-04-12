@@ -142,9 +142,9 @@ Just do the `Instance` in your LiteX design and add the source to the LiteX plat
 
 > Note: For verilog cores [litex_read_verilog](https://github.com/enjoy-digital/litex/blob/master/litex/tools/litex_read_verilog.py) tool can be useful to generate the Instance template.
 
-# Reusing a nMigen/Spinal-HDL/Chisel/etc... core
+# Reusing a Amaranth/Spinal-HDL/Chisel/etc... core
 
-This is very similar than reusing a Verilog/VHDL core with just one extra step: **Generate** the nMigen/Spinal-HDL/Chisel/etc.. core **as a verilog core** :)
+This is very similar than reusing a Verilog/VHDL core with just one extra step: **Generate** the Amaranth/Spinal-HDL/Chisel/etc.. core **as a verilog core** :)
 
 # Examples of more complex integration
 
