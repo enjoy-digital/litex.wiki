@@ -2,9 +2,6 @@
 
 This guide explores how to leverage JTAG debugging with LiteX for RISC-V CPUs such as VexRiscv-SMP, NaxRiscv or future VexiiRiscv CPUs which are commonly used within LiteX SoCs/projects. We'll look at setting up JTAG for both simulations and physical hardware implementations, using exposed/external JTAG IO pins but also internal features like BSCANE2 on Xilinx FPGAs.
 
-## Required Files
-Before starting, ensure you have the necessary OpenOCD scripts available by downloading and extracting them from [openocd_scripts.zip](https://github.com/enjoy-digital/litex/files/14258979/openocd_scripts.zip).
-
 ## GDB with RISC-V
 
 GNU Debugger (GDB) is a powerful tool for debugging programs written in C, C++, and other languages. For RISC-V CPUs, GDB allows developers to control the execution of their program, inspect memory and register states, and perform other critical debugging tasks. GDB interacts with RISC-V through a debugging interface which can be supported via JTAG, enabling step-by-step execution and real-time inspection of the processor state.
@@ -16,6 +13,8 @@ To use GDB with RISC-V in a LiteX environment, the processor must be compiled wi
 ### Setting Up the Environment
 
 LiteX Sim provides a versatile environment for testing and debugging system designs before deploying them to actual hardware. To initiate a simulation with JTAG debugging:
+
+**Required Files**: Before starting, ensure you have the necessary OpenOCD scripts available by downloading and extracting them from [openocd_scripts.zip](https://github.com/enjoy-digital/litex/files/14258979/openocd_scripts.zip).
 
 1. Initialize the Simulation Environment and generate software files
 
@@ -163,3 +162,20 @@ Run OpenOCD with the specified configurations:
 ```bash
 openocd -f digilent-hs2.cfg -f riscv_jtag_tunneled.tcl
 ```
+
+#### Connecting GDB for Debugging
+
+Finally, connect GDB to the OpenOCD server to start debugging the FPGA. Use the following commands to initiate a GDB session targeting the remote JTAG interface:
+
+```bash
+gdb-multiarch -q demo/demo.elf -ex "target extended-remote localhost:3333"
+```
+
+This setup allows for detailed inspection and control of the FPGA's operation via GDB, providing a powerful toolset for hardware debugging!
+
+
+
+
+
+
+
