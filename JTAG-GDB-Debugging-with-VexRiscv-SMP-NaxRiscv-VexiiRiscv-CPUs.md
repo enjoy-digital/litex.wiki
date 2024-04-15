@@ -15,13 +15,69 @@ GNU Debugger (GDB) is a powerful tool for debugging programs written in C, C++, 
 
 To use GDB with RISC-V in a LiteX environment, the processor must be compiled with debugging symbols and the hardware or simulation environment must support debugging capabilities. This setup often involves configuring OpenOCD as a bridge between GDB and the target RISC-V CPU.
 
+## Common Aspects
+
+Accessing the *VexRiscv* CPU via *GDB* necessitates the utilization of *OpenOCD*.
+In this page we will uses a couple of files to configure this tool:
+
+1. Interface Configuration File: This file provides specific information and parameters about the
+interface required to communicate with the target. It varies according to the particular use case and will be provided for each subsection.
+2. Target Configuration File: This file informs OpenOCD about the target, including its
+type, instruction register length, and whether direct access to the CPU is available or
+through BSCANE2. This file remains relatively consistent across different cases.
+
+The file used to provide information about the target, referred to as `riscv_jtag_tunneled.tcl`
+throughout this page, appears as follows:
+
+```tcl
+# SPDX-FileCopyrightText: 2023 "Everybody"
+#
+# SPDX-License-Identifier: MIT
+
+set _CHIPNAME riscv
+set _TARGETNAME $_CHIPNAME.cpu
+set cpu_count 1
+if [info exists env(RISCV_COUNT)]  {
+    set cpu_count $::env(RISCV_COUNT)
+}
+
+if { [info exists TAP_NAME] } {
+    set _TAP_NAME $TAP_NAME
+} else {
+    set _TAP_NAME $_TARGETNAME
+}
+
+adapter speed 500
+
+# external jtag probe
+if {$_TAP_NAME eq $_TARGETNAME} {
+    jtag newtap $_CHIPNAME cpu -irlen 6 -expected-id 0x10003FFF
+}
+
+for {set i 0} {$i < $cpu_count} {incr i} {
+  target create $_TARGETNAME.$i riscv -coreid $i -chain-position $_TAP_NAME
+  riscv use_bscan_tunnel 6 1
+  #riscv set_bscan_tunnel_ir 0x23  #In riscv-openocd upstream
+}
+
+for {set i 0} {$i < $cpu_count} {incr i} {
+    targets $_TARGETNAME.$i
+    init
+    halt
+}
+
+echo "Ready for Remote Connections"
+```
+
+This configuration script initializes the *OpenOCD* session, creating targets for
+each CPU instance and ensuring proper communication via *JTAG*. Once initialized,
+the CPUs are halted and the system is ready for remote connections.
+
 ## Debugging in LiteX Simulation
 
 ### Setting Up the Environment
 
 LiteX Sim provides a versatile environment for testing and debugging system designs before deploying them to actual hardware. To initiate a simulation with JTAG debugging:
-
-**Required Files**: Before starting, ensure you have the necessary OpenOCD scripts available by downloading and extracting them from [openocd_scripts.zip](https://github.com/enjoy-digital/litex/files/14258979/openocd_scripts.zip).
 
 1. Initialize the Simulation Environment and generate software files
 
@@ -66,9 +122,19 @@ Where:
 
 ### OpenOCD
 
+**Setting up**
+
+File required to communicate with the target (`jtag_remote.cfg`) is:
+```cfg
+adapter speed 10000
+adapter driver remote_bitbang
+remote_bitbang_host localhost
+remote_bitbang_port 44853
+```
+
 To initiate OpenOCD:
 ```bash
-openocd -f openocd/jtag_remote.cfg -f openocd/riscv_jtag_tunneled.tcl
+openocd -f jtag_remote.cfg -f riscv_jtag_tunneled.tcl
 ```
 
 GDB
@@ -139,30 +205,6 @@ ftdi layout_init 0x00e8 0x60eb
 reset_config none
 ```
 
-RISC-V JTAG configuration (`riscv_jtag_tunneled.tcl`):
-
-```tcl
-# RISC-V JTAG configuration for OpenOCD
-set _CHIPNAME riscv
-set _TARGETNAME $_CHIPNAME.cpu
-set cpu_count 1
-if [info exists env(RISCV_COUNT)] {
-    set cpu_count $::env(RISCV_COUNT)
-}
-adapter speed 500
-jtag newtap $_CHIPNAME cpu -irlen 6 -expected-id 0x10003FFF
-for {set i 0} {$i < $cpu_count} {incr i} {
-  target create $_TARGETNAME.$i riscv -coreid $i -chain-position $_TARGETNAME
-  riscv use_bscan_tunnel 6 1
-}
-for {set i 0} {$i < $cpu_count} {incr i} {
-    targets $_TARGETNAME.$i
-    init
-    halt
-}
-echo "Ready for Remote Connections"
-```
-
 Run OpenOCD with the specified configurations:
 
 ```bash
@@ -229,34 +271,12 @@ adapter speed 5000
 
 source [find cpld/xilinx-xc7.cfg]
 source [find cpld/jtagspi.cfg]
-
-set TAP_NAME xc7.tap
-```
-
-RISC-V JTAG configuration (`riscv_jtag_tunneled.tcl`):
-
-```tcl
-# SPDX-FileCopyrightText: 2023 "Everybody"
-#
-# SPDX-License-Identifier: MIT
-
-set _CHIPNAME riscv
-set _TARGETNAME $_CHIPNAME.cpu
-
-target create $_TARGETNAME.0 riscv -chain-position $TAP_NAME
-riscv use_bscan_tunnel 6 1
-#riscv set_bscan_tunnel_ir 0x23  #In riscv-openocd upstream
-
-init
-halt
-
-echo "Ready for Remote Connections"
 ```
 
 Run OpenOCD with the specified configurations:
 
 ```bash
-openocd -f digilent_arty.cfg -f riscv_jtag_tunneled.tcl
+openocd -f digilent_arty.cfg -c "set TAP_NAME xc7.tap" -f riscv_jtag_tunneled.tcl
 ```
 
 ### Connecting GDB for Debugging
