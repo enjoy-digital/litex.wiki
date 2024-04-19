@@ -23,6 +23,13 @@ Even if these projects are still unfortunately proprietary, LiteX has been origi
 
 Collections of projects with LiteX involved that could be useful for users to better understand LiteX, go further and/or find some inspiration.
 
+## [LiteX-Acorn-Baseboard](https://github.com/enjoy-digital/litex-acorn-baseboard)
+
+The LiteX-Acorn-Baseboards are baseboards developed around the SQRL's Acorn board (or Nite/LiteFury) expanding their possibilities.
+<div>
+<img src="https://github.com/enjoy-digital/litex-acorn-baseboard/blob/master/hardware/acorn-baseboard-mini-proto.jpg" width="600">
+</div>
+
 ## [Linux-on-LiteX-VexRiscv](https://github.com/litex-hub/linux-on-litex-vexriscv)
 <div>
 <img src="https://linuxgizmos.com/files/gsd_orangecrab_frontback.jpg" width="300">
