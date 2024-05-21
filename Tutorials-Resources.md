@@ -55,7 +55,7 @@ Use of the SQRL Acorn with LitePCIe in a Thunderbolt/nVME enclosure.
 ## [FemtoRV CPU with LiteX on ULX3S](https://github.com/BrunoLevy/learn-fpga/tree/master/LiteX)
 Discovery/Use of LiteX with FemtoRV CPU by @BrunoLevy.
 
-## [Building a SoC in an FPGA in less than (literally) 5 minutes?](https://www.controlpaths.com/2022/01/17/building-a-soc-with-litex/)
+## [Building a SoC in an FPGA in less than (literally) 5 minutes?](https://www.controlpaths.com/2022/01/17/building-soc-litex/)
 Discovery of LiteX as a SoC Builder by @controlpaths
 
 ## [Running Linux with LiteX and VexRiscv on Arty A7](https://jia-je.translate.goog/hardware/2023/04/19/litex-digilent-arty-a7/?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=fr&_x_tr_pto=wapp)
