@@ -7,7 +7,7 @@ These tutorials should help users understand the possibilities of Migen/LiteX an
 
 > **Note:** The labs are based on the Nexys4DDR (now named NexysA7) but can be easily adapted to others boards. Since these tutorials have been written, new less expensive open-source FPGA boards, also compatible with open-source FPGA toolchains, are widely available. The tutorials will probably be adapted to support such boards in the future.
 
-## [fjullien's training](https://github.com/litex-hub/fpga_101](https://github.com/fjullien/migen_litex_tutorials))
+## [fjullien's training](https://github.com/fjullien/migen_litex_tutorials)
 TODO: Add description.
 
 ## [Fomu Workshop](https://workshop.fomu.im/en/latest/)
