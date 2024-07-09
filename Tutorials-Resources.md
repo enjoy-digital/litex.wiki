@@ -8,7 +8,7 @@ These tutorials should help users understand the possibilities of Migen/LiteX an
 > **Note:** The labs are based on the Nexys4DDR (now named NexysA7) but can be easily adapted to others boards. Since these tutorials have been written, new less expensive open-source FPGA boards, also compatible with open-source FPGA toolchains, are widely available. The tutorials will probably be adapted to support such boards in the future.
 
 ## [fjullien's training](https://github.com/fjullien/migen_litex_tutorials)
-TODO: Add description.
+A series of tutorials by fjullien focused on teaching Migen and LiteX. These hands-on labs help users understand FPGA design, SoC integration, and the creation of custom cores using Migen, alongside building complete systems with LiteX.
 
 ## [Fomu Workshop](https://workshop.fomu.im/en/latest/)
 ![Fomu FPGA board](https://www.crowdsupply.com/img/decb/fomu-front-back-03_png_project-body.jpg)
@@ -18,7 +18,7 @@ The [Fomu](https://www.crowdsupply.com/sutajio-kosagi/fomu) is a tiny FPGA board
 ## [360nosc0pe LiteX SoC](https://github.com/360nosc0pe/scope)
 ![](https://user-images.githubusercontent.com/1450143/120784644-9856f280-c52c-11eb-8d99-1ec916dea836.png)
 
-LiteX based FPGA SoC for the Siglent SDS1104X-E Scope.
+LiteX based FPGA SoC designed for the Siglent SDS1104X-E oscilloscope, providing an open-source implementation to enhance and extend the scope's functionality.
 
 ## [Thunderscope LiteX SoC](https://github.com/enjoy-digital/thunderscope)
 ![](https://user-images.githubusercontent.com/1450143/179495534-4c54973b-9203-4893-9eaa-d9177413e9bf.png)
