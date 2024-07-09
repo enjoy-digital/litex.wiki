@@ -64,3 +64,7 @@ Discovery of LiteX as a SoC Builder by @controlpaths
 
 ## [Librecar](http://saketsinha.de/librecar-wiki/title-page.html)
 Librecar is an automotive exploration tool focused on vehicle protocol emulation and data handling, using low-cost FPGA to manage CANbus.
+
+## [Linux on Tang Primer](https://www.luffca.com/2022/10/linux-tang-primer/)
+A project running dual-core 32-bit RISC-V Linux on the affordable Sipeed Tang Primer FPGA board, describing changes done to Linux-on-LiteX-VexRiscv project.​
+
