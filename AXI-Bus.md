@@ -13,7 +13,7 @@ The AXI bus specification defines several channels or signals to communicate bet
 * **W (Write Data)** Channel: This channel carries the write data from the bus master to the bus slave. It is used to transfer the data to be written to the bus slave's memory.
 * **B (Write Response)** Channel: This channel carries the response from the bus slave to the bus master for a write transaction. It confirms the completion of the write transaction and provides status information.
 * **AR (Address Read)** Channel: This channel carries the read address and read control signals from the bus master to the bus slave. It is used to initiate a read transaction.
-***R (Read Data)** Channel: This channel carries the read data from the bus slave to the bus master. It is used to transfer the data read from the bus slave's memory.
+* **R (Read Data)** Channel: This channel carries the read data from the bus slave to the bus master. It is used to transfer the data read from the bus slave's memory.
 
 The AXI bus API in LiteX provides a convenient and straightforward way to work with the AXI bus in a LiteX SoC.
 
