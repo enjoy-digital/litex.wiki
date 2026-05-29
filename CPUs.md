@@ -4,39 +4,57 @@ LiteX can create SoCs with or without CPU. Some simple SoCs don’t use any CPU 
 
 # Summary of Soft CPUs
 
-**FIXME**: This list is currently out of date missing the HW Group CPU, MicroWatt and BlackParrot.
+The authoritative CPU list is the LiteX CPU registry, built from the wrappers in:
+
+```
+litex/soc/cores/cpu/*/core.py
+```
+
+The currently registered CPU types can also be inspected from a LiteX checkout with:
+
+```
+python3 -c "from litex.soc.cores.cpu import CPUS; print('\n'.join(sorted(str(k) for k in CPUS if k is not None)))"
+```
+
+`--cpu-type=None` is also supported for SoCs without an embedded CPU.
 
 Currently the supported Soft CPUs are:
 
- * [`lm32`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/lm32) -- a [LatticeMico32](https://en.wikipedia.org/wiki/LatticeMico32) soft core.
-
-*   [`or1k`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/mor1kx) -- an [OpenRISC 1000](https://openrisc.io/or1k.html) soft core (see also [Open RISC on Wikipedia](https://en.wikipedia.org/wiki/OpenRISC)).
-
-*   [`picorv32`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/picorv32) -- a [Small RISC V core by Clifford Wolf](https://github.com/cliffordwolf/picorv32), implementing the `rv32imc` instruction set (or configured subsets)
-
-*   [`vexriscv`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/vexriscv) -- an [FPGA Friendly RISC V core by SpinalHDL](https://github.com/SpinalHDL/VexRiscv), implementing the `rv32im` instruction set (hardware multiply optional)
-
-*   [`naxriscv`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/naxriscv) -- TODO
-
-*   [`femtorv`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/femtorv) -- TODO
-
-*   [`firev`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/firev) -- TODO
-
-*   [`microwatt`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/microwatt) -- TODO
-
-*   [`minerva`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/minerva) -- a CPU core that currently implements the RISC-V RV32I instruction set with its microarchitecture described in plain Python code using the [nMigen toolbox](https://github.com/m-labs/nmigen).
-
-*   [`rocket`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/rocket) -- [Rocket Chip](https://github.com/chipsalliance/rocket-chip), a configurable, fully featured, 64-bit `rv64imafdc` capable core.
-
-*   [`blackparrot`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/blackparrot) -- [BlackParrot](https://github.com/black-parrot/black-parrot), a 64-bit Linux-Capable accelerator host multicore that implements `rv64imafdc` instruction set.
-
-*   [`neorv32`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/neorv32) -- [NEORV32](https://github.com/stnolting/neorv32), a small, platform-agnostic and highly extendable 32-bit RTOS-capable RISC-V core supporting the `rv32imcbu` instruction set.
+* [`blackparrot`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/blackparrot) -- [BlackParrot](https://github.com/black-parrot/black-parrot), a 64-bit Linux-capable accelerator host multicore that implements the `rv64imafdc` instruction set.
+* [`coreblocks`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/coreblocks) -- a RISC-V soft core.
+* [`cortex_m1`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/cortex_m1) -- an ARM Cortex-M1 soft core.
+* [`cortex_m3`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/cortex_m3) -- an ARM Cortex-M3 soft core.
+* [`cv32e40p`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/cv32e40p) -- a CORE-V 32-bit RISC-V soft core.
+* [`cv32e41p`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/cv32e41p) -- a CORE-V 32-bit RISC-V soft core.
+* [`cva5`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/cva5) -- a 32-bit RISC-V soft core.
+* [`cva6`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/cva6) -- a configurable RISC-V soft core.
+* [`fazyrv`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/fazyrv) -- a 32-bit RISC-V soft core.
+* [`femtorv`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/femtorv) -- a small 32-bit RISC-V soft core.
+* [`firev`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/firev) -- a 32-bit RISC-V soft core.
+* [`ibex`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/ibex) -- a 32-bit RISC-V soft core.
+* [`kianv`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/kianv) -- a 32-bit RISC-V soft core.
+* [`lm32`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/lm32) -- a [LatticeMico32](https://en.wikipedia.org/wiki/LatticeMico32) soft core.
+* [`marocchino`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/marocchino) -- an OpenRISC soft core.
+* [`microwatt`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/microwatt) -- a PowerPC soft core.
+* [`minerva`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/minerva) -- a CPU core that currently implements the RISC-V RV32I instruction set with its microarchitecture described in plain Python code using the [nMigen toolbox](https://github.com/m-labs/nmigen).
+* [`mor1kx`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/mor1kx) -- an [OpenRISC 1000](https://openrisc.io/or1k.html) soft core (see also [Open RISC on Wikipedia](https://en.wikipedia.org/wiki/OpenRISC)).
+* [`naxriscv`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/naxriscv) -- a RISC-V soft core.
+* [`neorv32`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/neorv32) -- [NEORV32](https://github.com/stnolting/neorv32), a small, platform-agnostic and highly extendable 32-bit RTOS-capable RISC-V core.
+* [`openc906`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/openc906) -- a RISC-V soft core.
+* [`picorv32`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/picorv32) -- a [Small RISC V core by Clifford Wolf](https://github.com/cliffordwolf/picorv32), implementing the `rv32imc` instruction set (or configured subsets).
+* [`rocket`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/rocket) -- [Rocket Chip](https://github.com/chipsalliance/rocket-chip), a configurable, fully featured, 64-bit `rv64imafdc` capable core.
+* [`sentinel`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/sentinel) -- a 32-bit RISC-V soft core.
+* [`serv`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/serv) -- a small 32-bit RISC-V soft core.
+* [`urv`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/urv) -- a 32-bit RISC-V soft core.
+* [`vexiiriscv`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/vexiiriscv) -- an FPGA-friendly RISC-V soft core by SpinalHDL.
+* [`vexriscv`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/vexriscv) -- an [FPGA Friendly RISC V core by SpinalHDL](https://github.com/SpinalHDL/VexRiscv), implementing the `rv32im` instruction set (hardware multiply optional).
+* [`vexriscv_smp`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/vexriscv_smp) -- a Linux-capable SMP VexRiscv configuration.
 
 # Soft CPU Variants
 
 Most of these CPUs have multiple configuration variants which customize the configuration to target a specific type of firmware, performance and resource usage. All these CPUs can be used with your own bare metal firmware.
 
-**FIXME**: This list is currently out of date - missing the debug + multicore variants.
+Variant names are CPU-specific, so the same variant name does not always imply the exact same micro-architecture or feature set on every CPU. The lists below summarize common variants; the CPU wrappers remain the authoritative source for exact support.
 
 ## `minimal`
 
@@ -46,10 +64,11 @@ Minimal is the smallest possible working configuration for a given CPU type. The
 
 ### Supported CPUs
 
+ * cva5
  * lm32
+ * neorv32
  * picorv32
  * vexriscv
- * neorv32
 
 ## `lite`
 
@@ -65,8 +84,8 @@ Lite is the configuration which should work okay for bare metal firmware and RTO
 ### Supported CPUs
 
  * lm32
- * vexriscv
  * neorv32
+ * vexriscv
 
 ## `standard`
 
@@ -76,14 +95,35 @@ Standard is the default configuration which should work well for bare metal firm
 
 ### Supported CPUs
 
- * lm32
- * minerva
- * picorv32
- * or1k
- * vexriscv
- * rocket
  * blackparrot
+ * coreblocks
+ * cortex_m1
+ * cortex_m3
+ * cv32e40p
+ * cv32e41p
+ * cva5
+ * cva6
+ * fazyrv
+ * femtorv
+ * firev
+ * ibex
+ * kianv
+ * lm32
+ * marocchino
+ * microwatt
+ * minerva
+ * mor1kx
+ * naxriscv
  * neorv32
+ * openc906
+ * picorv32
+ * rocket
+ * sentinel
+ * serv
+ * urv
+ * vexiiriscv
+ * vexriscv
+ * vexriscv_smp
 
 ### Recommended FPGAs
 
@@ -97,13 +137,11 @@ This target enables **all** features of each CPU.
 
 ### Supported CPUs
 
- * (TODO) - lm32
- * (TODO) - minerva
- * (TODO) - picorv32
- * (TODO) - or1k
- * vexriscv
- * rocket
+ * coreblocks
+ * cva6
  * neorv32
+ * rocket
+ * vexriscv
 
 
 ## `linux`
@@ -112,10 +150,13 @@ This target enables CPU features such as MMU that are required to get Linux boot
 
 ### Supported CPUs
 
- * or1k
- * vexriscv
+ * coreblocks (`small_linux`)
+ * marocchino
+ * mor1kx
  * rocket
- * blackparrot
+ * vexiiriscv
+ * vexriscv
+ * vexriscv_smp
 
 ---
 
@@ -129,8 +170,8 @@ The debug extension enables extra features useful for debugging. This normally i
 
 ### Supported CPUs
 
+ * neorv32
  * vexriscv
- * (TODO) - neorv32
 
 ## TODO - `mmu`
 
@@ -138,9 +179,8 @@ The `mmu` extension enables a memory protection unit.
 
 ### Supported CPUs
 
- * lm32 (untested)
+ * mor1kx
  * vexriscv
- * or1k
 
 ## TODO - `hmul`
 
@@ -152,7 +192,8 @@ The `fpu` extension enables a floating point acceleration unit.
 
 ### Supported CPUs
 
- * or1k
+ * cv32e40p
+ * mor1kx
 
 
 ---
@@ -161,15 +202,17 @@ The `fpu` extension enables a floating point acceleration unit.
 
  * lm32 support was added to upstream GCC around ~2009, no clang support.
  * or1k support was added to upstream GCC in version 9.0.0, clang support was added upstream in version XXX
- * riscv support (VexRISCV, PicoRV32, Minerva, and Rocket) was added to upstream GCC in version 7.1.0, clang support was added upstream in version 3.1
+ * riscv support (VexRiscv, PicoRV32, Minerva, Rocket and others) was added to upstream GCC in version 7.1.0, clang support was added upstream in version 3.1
 
-You can compile your own compiler, download a precompiled toolchain or use an environment like [TimVideos LiteX BuildEnv](https://github.com/timvideos/litex-buildenv/) which provides precompiled toolchain for all three architectures.
+You can compile your own compiler, download a precompiled toolchain, install a RISC-V toolchain with `litex_setup.py`, or use an environment like [TimVideos LiteX BuildEnv](https://github.com/timvideos/litex-buildenv/) which provides precompiled toolchain for all three architectures.
 
 Note: RISC-V toolchains support or require various extensions. Generally `rv32i` is used on smaller FPGAs, and `rv32im` on larger FPGAs -- the `rv32im` adds hardware multiplication and division (see [RISC V ISA base and extensions on Wikipedia](https://en.wikipedia.org/wiki/RISC-V#ISA_base_and_extensions) for more detail).
 
 ---
 
 # SoftCPU options
+
+The notes below provide extra background for some common soft CPUs. They are not intended to be an exhaustive list of all CPU wrappers; use the summary above or the LiteX CPU registry for the current complete list.
 
 ## lm32 - [LatticeMico32](https://github.com/m-labs/lm32)
 
@@ -198,14 +241,18 @@ Note: RISC-V toolchains support or require various extensions. Generally `rv32i`
 
 ---
 
-## [mor1k - OpenRISC](https://github.com/openrisc/mor1kx)
+## [mor1kx - OpenRISC](https://github.com/openrisc/mor1kx)
 
 An [OpenRISC 1000](https://openrisc.io/or1k.html) soft core (see also [Open RISC on Wikipedia](https://en.wikipedia.org/wiki/OpenRISC)).
 
 ### CPU Variants
 
  * standard
+ * standard+fpu
  * linux
+ * linux+fpu
+ * linux+smp
+ * linux+smp+fpu
 
 ### Tooling support
 
@@ -232,12 +279,24 @@ A [FPGA Friendly RISC V core by SpinalHDL](https://github.com/SpinalHDL/VexRiscv
 ### CPU Variants
 
  * minimal
- * minimal_debug
+ * minimal+debug
+ * minimal+debug+hwbp
  * lite
- * lite_debug
+ * lite+debug
+ * lite+debug+hwbp
  * standard
- * standard_debug
+ * standard+debug
+ * imac
+ * imac+debug
+ * full
+ * full+cfu
+ * full+debug
+ * full+cfu+debug
  * linux
+ * linux+debug
+ * linux+no-dsp
+ * secure
+ * secure+debug
 
 ### Tooling support
 
@@ -311,7 +370,8 @@ The Rocket Chip is a full-featured, configurable CPU core that implements up to 
 
 ### CPU Variants
 
- * standard (`rv64imac` without MMU support)
+ * small
+ * medium
  * linux (`rv64imac` with enabled hardware MMU)
  * full (`rv64imafdc` with enabled hardware MMU and FPU)
 
@@ -337,9 +397,15 @@ The [NEORV32 RISC-V Processor](https://github.com/stnolting/neorv32) is a tiny, 
 ### CPU Variants
 
  * minimal (`rv32i_Zicsr_Zifencei`)
+ * minimal+debug
  * lite (`rv32imc_Zicsr_Zifencei`)
+ * lite+debug
  * standard (`rv32imc_Zicsr_Zifencei_Zicntr` + i-cache, fast MUL (DSPs) and barrel-shifter)
+ * standard+debug
  * full (`rv32imcu_Zicsr_Zifencei_Zicntr_Zihpm` + i-cache + physical memory protection, fast MUL (DSPs) and barrel-shifter)
+ * full+debug
+ * numa
+ * numa+debug
 
 ### Tooling support
 
