@@ -6,16 +6,16 @@ The common supported use case is running the LiteX BIOS and accessing LiteX CSRs
 
 Hard CPUs are less flexible than softcores, but application-class hard CPUs are generally much more powerful: they can run faster, usually have hardened caches/peripherals and often include hardware floating-point/SIMD support. They are useful when a design needs both FPGA fabric flexibility and more CPU processing than a small softcore can reasonably provide.
 
-The following table gives an indicative comparison against a `vexriscv` `standard` softcore running at 100MHz. This is only an order-of-magnitude guide: real results depend on the target clocking, memory path, caches, compiler options and workload.
+The table below gives a rough comparison against a `vexriscv` `standard` softcore running at 100MHz. It is only an order-of-magnitude guide; real results depend on clocking, memory path, caches, compiler options and workload.
 
-| CPU | Type | Expected integer performance vs `vexriscv` `standard` @ 100MHz | Floating-point / FLOPS expectation |
+| CPU | Class | Integer perf. | FP/FLOPS |
 | --- | --- | --- | --- |
-| `vexriscv` `standard` @ 100MHz | FPGA softcore | 1x baseline | No hardware FPU in the standard variant; floating-point is normally software-emulated. |
-| `gowin_emcu` | Arm Cortex-M3 MCU hard CPU | Same class as the baseline, depending on clocking and memory path. | No hardware FPU; floating-point is software-emulated. |
-| `eos_s3` | Arm Cortex-M4F MCU hard CPU | Same class as the baseline for integer code, but hardened MCU integration and SRAM can help small embedded workloads. | Single-precision hardware FPU, so small floating-point/control workloads can be much faster than the soft-float baseline. |
-| `gowin_ae350` | Andes A25 / AE350 32-bit RISC-V hard CPU | Several times faster than the baseline when run near its device-family maximum clock. | LiteX uses RV32 floating-point toolchain flags for this CPU; practical FLOPS depend on the exact Gowin/Andes subsystem configuration and memory path. |
-| `zynq7000` | Arm Cortex-A9 application CPU | One to two orders of magnitude faster than the baseline, especially with caches and external DDR. | VFP/NEON-class hardware floating-point/SIMD support gives much higher FP throughput than the soft-float baseline. |
-| `zynqmp` | Arm Cortex-A53/R5F application/real-time CPUs | One to two orders of magnitude faster than the baseline, with higher aggregate performance on multi-core A53 devices. | Hardware floating-point/SIMD support provides the highest FP throughput among the hard CPU integrations listed here. |
+| `vexriscv` `standard` @ 100MHz | softcore baseline | 1x | soft-float |
+| `gowin_emcu` | Cortex-M3 MCU | ~1x | soft-float |
+| `eos_s3` | Cortex-M4F MCU | ~1x | single-precision FPU |
+| `gowin_ae350` | 32-bit RISC-V MCU/SoC | several x | configuration-dependent |
+| `zynq7000` | Cortex-A9 application CPU | 10x+ | VFP/NEON |
+| `zynqmp` | Cortex-A53/R5F application/RT CPUs | 10x+ | FP/SIMD |
 
 The characteristics below summarize the hard CPU blocks used by LiteX. Maximum frequencies are vendor/device-family figures; the actual LiteX target clocking can be lower and depends on the exact device, speed grade, board and PS/IP configuration.
 
