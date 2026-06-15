@@ -43,7 +43,6 @@ $ litex_sim --cpu-type=vexriscv
 On MacOS:
 ```sh
 $ brew install json-c verilator libevent
-$ brew cask install tuntap
 $ litex_sim --cpu-type=vexriscv
 ```
 6. Run a terminal program on the board's serial port at 115200 8-N-1.
