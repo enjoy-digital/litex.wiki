@@ -3,9 +3,8 @@
 ```
              Copyright 2012-2026 / Enjoy-Digital & LiteX developers
 ```
-[![](https://github.com/enjoy-digital/litex/workflows/ci/badge.svg)](https://github.com/enjoy-digital/litex/actions)
-![License](https://img.shields.io/badge/License-BSD%202--Clause-orange.svg)
 
+<!-- readme:begin -->
 # Welcome to LiteX!
 
 The LiteX framework provides a convenient and efficient infrastructure to create FPGA Cores/SoCs, to explore various digital design architectures and create [full FPGA based systems](Projects).
@@ -24,7 +23,7 @@ LiteX provides all the common components required to easily create an FPGA Core/
  - :heavy_check_mark: Complex cores through the ecosystem of cores: [LiteDRAM](https://github.com/enjoy-digital/litedram), [LitePCIe](https://github.com/enjoy-digital/litepcie), [LiteEth](https://github.com/enjoy-digital/liteeth), [LiteSATA](https://github.com/enjoy-digital/litesata), [LiteNVMe](https://github.com/enjoy-digital/litenvme), etc...
  - :heavy_check_mark: Various CPUs & ISAs: RISC-V (VexRiscv, VexiiRiscv, NaxRiscv, Rocket, SERV, ...), OpenRISC, LM32, POWER, MIPS, the hard CPUs of Zynq, Agilex and Cyclone V, X86 (through a PCIe), etc...
  - :heavy_check_mark: Mixed languages support with VHDL/Verilog/SystemVerilog/Amaranth/Spinal-HDL/etc... integration capabilities.
- - :heavy_check_mark: Powerful debug infrastructure through the various [bridges](Use-Host-Bridge-to-control-debug-a-SoC) and [LiteScope](https://github.com/enjoy-digital/litescope).
+ - :heavy_check_mark: Powerful debug infrastructure through the various [bridges](Host-Bridges) and [LiteScope](https://github.com/enjoy-digital/litescope).
  - :heavy_check_mark: Direct/Fast simulation through [Verilator](https://www.veripool.org/verilator/).
  - :heavy_check_mark: Build backends for open-source and vendor toolchains (Xilinx, Intel, Lattice, Gowin, Efinix, CologneChip, Anlogic, Microsemi, QuickLogic).
  - :heavy_check_mark: And a lot more... :)
@@ -51,6 +50,30 @@ LiteX provides all the common components required to easily create an FPGA Core/
 ```
 Your design is two Python files: the *platform* describes the board (pins, clocks, connectors, toolchain, programmer; [LiteX-Boards](https://github.com/litex-hub/litex-boards) has 200+ of them) and the *target* describes your SoC (CPU, memories, peripherals, cores from the ecosystem). The LiteX Builder generates the Verilog and constraints, runs the toolchain (or Verilator), builds the BIOS and generates the software support (`csr.h`, `soc.h`, `mem.h`, `memory.x`, `csr.csv/json/svd`, device trees); the host tools (`litex_term`, `litex_server`/`litex_cli` through a UART, JTAG, Ethernet or PCIe bridge, LiteScope, GDB) control and debug the running SoC.
 
+# Try it in ten minutes
+
+```sh
+python3 -m venv ~/litex-venv && source ~/litex-venv/bin/activate
+wget https://raw.githubusercontent.com/enjoy-digital/litex/master/litex_setup.py
+chmod +x litex_setup.py
+./litex_setup.py --init --install --config=standard   # Migen, LiteX, the cores, the boards, the CPUs
+./litex_setup.py --gcc=riscv                           # the RISC-V compiler for the BIOS and software
+pip3 install meson ninja
+litex_sim --cpu-type=vexriscv                          # a SoC in Verilator, no board needed
+```
+
+![litex_sim: the BIOS boots in the terminal](images/litex-sim-boot.svg)
+
+A SoC with a VexRiscv CPU, built and run by Verilator, with the LiteX BIOS waiting at its prompt
+in your terminal. Then follow the path, one short page at a time:
+
+1. [Install LiteX](Installation): the toolchains, your board, updates, troubleshooting.
+2. [Create a minimal SoC](Create-A-minimal-SoC): the same SoC on your board, from a 40-line Python file.
+3. [Write firmware for it](Write-Firmware-For-Your-SoC): the bare-metal demo, built and loaded over the serial port.
+4. [Control it from the host](Host-Bridges): read and write the SoC from Python scripts.
+5. [Look inside with LiteScope](Use-LiteScope-To-Debug-A-SoC): a logic analyzer inside the design.
+6. [Debug the CPU with GDB](Debug-With-GDB): breakpoints in the firmware over JTAG.
+
 By combining LiteX with the ecosystem of cores, creating complex SoCs becomes a lot easier than with traditional approaches while providing better portability and flexibility: Here is for example a Multi-core Linux Capable SoC based on VexRiscv-SMP CPU, LiteDRAM, LiteSATA built and integrated with LiteX, running on a cheap repurposed [Acorn CLE215+ Mining Board](Use-LiteX-on-the-Acorn-CLE-215):
 ![](https://user-images.githubusercontent.com/1450143/103343266-f8cc9a00-4a8b-11eb-9444-f02e1522a490.png)
 For more info, have a look at [Linux-on-LiteX-Vexriscv](https://github.com/litex-hub/linux-on-litex-vexriscv) project and try running Linux on your FPGA board!
@@ -74,98 +97,12 @@ We share this project under a permissive BSD 2-Clause License, inspired by our f
 
 | | |
 | --- | --- |
-| **Get started** | [Installation](Installation), [SoC Simulator](SoC-Simulator) (no board needed), [Create a minimal SoC](Create-A-minimal-SoC), [Load application code](Load-Application-Code-To-CPU), [Tutorials and resources](Tutorials-Resources) |
-| **Understand** | [The LiteX approach](LiteX-Approach), [LiteX for Hardware Engineers](LiteX-for-Hardware-Engineers), [SoC builder](SoC-builder), [CPUs](CPUs), [Wishbone](Wishbone-Bus) / [AXI](AXI-Bus) / [CSR](CSR-Bus) buses, [Streams](Streams), [Cores](Cores), [Build backends](Build-Backends) |
-| **Build** | [Add a new board](Add-A-New-Board), [Add a new core](Add-A-New-Core), [Add a new CPU](Add-A-New-CPU), [Reuse a Verilog/VHDL/Amaranth/SpinalHDL core](Reuse-a-SystemVerilog-VHDL-Amaranth-Spinal-HDL-Chisel-core), [Create a complex SoC](Create-A-complex-SoC-With-Cores-From-The-Ecosystem), [Create a PCIe SoC](Create-A-PCIe-SoC), [Export a core/SoC to Verilog](Export-Your-Core-SoC-To-Verilog) |
-| **Debug** | [Host bridges](Use-Host-Bridge-to-control-debug-a-SoC), [LiteScope](Use-LiteScope-To-Debug-A-SoC), [GDB over JTAG](JTAG-GDB-Debugging-with-VexRiscv-CPU), [SoC documentation](SoC-Documentation) |
-| **Run software** | [OSes ecosystem](OSes-Ecosystem): [Linux](Run-Linux-On-Your-SoC), [Zephyr](Run-Zephyr-On-Your-SoC), [MicroPython](Run-MicroPython-CircuitPython-On-Your-SoC), [Renode](Generate-Renode-simulation) |
-| **Community** | [Projects built with LiteX](Projects), [Cores ecosystem](Cores-Ecosystem), [Feedback, contribution, support](Feedback-Contribution-Support), [Contributing to this wiki](Contributing-to-the-Wiki) |
+| **Build your SoC** | [Add a new board](Add-A-New-Board), [Add a new core](Add-A-New-Core), [Add a new CPU](Add-A-New-CPU), [Reuse an existing core](Reuse-An-Existing-Core), [Create a complex SoC](Create-A-Complex-SoC), [Create a PCIe SoC](Create-A-PCIe-SoC), [Export to Verilog](Export-To-Verilog), [Simulate your SoC](SoC-Simulator), [Load and flash](Load-And-Flash), [LiteX on the Acorn CLE 215+](Use-LiteX-on-the-Acorn-CLE-215) |
+| **Run software on it** | [OSes ecosystem](OSes-Ecosystem), [BIOS](BIOS), [MicroPython](Run-MicroPython-On-Your-SoC), [Zephyr](Run-Zephyr-On-Your-SoC), [Linux](Run-Linux-On-Your-SoC) |
+| **How LiteX works** | [The LiteX approach](LiteX-Approach), [SoC builder](SoC-builder), [Choosing a CPU](Choosing-A-CPU), [Wishbone](Wishbone-Bus) / [AXI](AXI-Bus) / [CSR](CSR-Bus) buses, [Streams](Streams), [Verilog to LiteX](LiteX-for-Hardware-Engineers) |
+| **Reference** | [CPUs](CPUs), [Hard core CPUs](Hard-core-CPUs), [SoC builder reference](SoC-Builder-Reference), [Cores](Cores), [Cores ecosystem](Cores-Ecosystem), [Build backends](Build-Backends), [Tools](Tools), [SoC documentation](SoC-Documentation) |
+| **Projects and community** | [Projects](Projects), [Tutorials and resources](Tutorials-Resources), [Feedback, contribution, support](Feedback-Contribution-Support), [Contributing to the wiki](Contributing-to-the-Wiki) |
+| **For AI agents** | [LiteX for AI agents](LiteX-for-AI-Agents) |
 
-# The ecosystem
-
-![The LiteX ecosystem: the framework, the cores, the CPUs, the boards, the software and the host tools](images/litex-ecosystem-map.svg)
-
-LiteX already supports various soft CPUs (VexRiscv, VexiiRiscv, NaxRiscv, Rocket, Microwatt, SERV, Mor1kx, LM32, PicoRV32, BlackParrot, ...), the hard CPUs of Zynq, Agilex and Cyclone V, and is compatible with the LiteX cores ecosystem:
-
-| Name | Build Status | Description |
-| --- | --- | --- |
-| [LiteX-Boards](http://github.com/litex-hub/litex-boards) | [![](https://github.com/litex-hub/litex-boards/workflows/ci/badge.svg)](https://github.com/litex-hub/litex-boards/actions) | Boards support |
-| [LiteDRAM](http://github.com/enjoy-digital/litedram) | [![](https://github.com/enjoy-digital/litedram/workflows/ci/badge.svg)](https://github.com/enjoy-digital/litedram/actions) | DRAM |
-| [LiteEth](http://github.com/enjoy-digital/liteeth) | [![](https://github.com/enjoy-digital/liteeth/workflows/ci/badge.svg)](https://github.com/enjoy-digital/liteeth/actions) | Ethernet |
-| [LitePCIe](http://github.com/enjoy-digital/litepcie) | [![](https://github.com/enjoy-digital/litepcie/workflows/ci/badge.svg)](https://github.com/enjoy-digital/litepcie/actions) | PCIe |
-| [LiteNVMe](http://github.com/enjoy-digital/litenvme) | [![](https://github.com/enjoy-digital/litenvme/workflows/ci/badge.svg)](https://github.com/enjoy-digital/litenvme/actions) | NVMe |
-| [LiteSATA](http://github.com/enjoy-digital/litesata) | [![](https://github.com/enjoy-digital/litesata/workflows/ci/badge.svg)](https://github.com/enjoy-digital/litesata/actions) | SATA |
-| [LiteSDCard](http://github.com/enjoy-digital/litesdcard) | [![](https://github.com/enjoy-digital/litesdcard/workflows/ci/badge.svg)](https://github.com/enjoy-digital/litesdcard/actions) | SD card / eMMC |
-| [LiteICLink](http://github.com/enjoy-digital/liteiclink) | [![](https://github.com/enjoy-digital/liteiclink/workflows/ci/badge.svg)](https://github.com/enjoy-digital/liteiclink/actions) | Inter-Chip communication |
-| [LiteJESD204](http://github.com/enjoy-digital/litejesd204) | [![](https://github.com/enjoy-digital/litejesd204/workflows/ci/badge.svg)](https://github.com/enjoy-digital/litejesd204/actions) | JESD204B/JESD204C |
-| [LiteDSP](http://github.com/enjoy-digital/litedsp) | [![](https://github.com/enjoy-digital/litedsp/workflows/ci/badge.svg)](https://github.com/enjoy-digital/litedsp/actions) | RF/DSP blocks (WIP) |
-| [LiteSPI](http://github.com/litex-hub/litespi) | [![](https://github.com/litex-hub/litespi/workflows/ci/badge.svg)](https://github.com/litex-hub/litespi/actions) | SPI/SPI-Flash |
-| [LiteI2C](http://github.com/litex-hub/litei2c) | [![](https://github.com/litex-hub/litei2c/workflows/ci/badge.svg)](https://github.com/litex-hub/litei2c/actions) | I2C |
-| [LiteScope](http://github.com/enjoy-digital/litescope) | [![](https://github.com/enjoy-digital/litescope/workflows/ci/badge.svg)](https://github.com/enjoy-digital/litescope/actions) | Logic analyzer |
-
-Details, supported standards and hardware: [Cores ecosystem](Cores-Ecosystem).
-
-# Examples of designs built with LiteX
-
-Custom PCIe SDI Capture/Playback board built around LitePCIe and integrated with LiteX, allowing full control of the SDI flow and very low latency.
-![](https://user-images.githubusercontent.com/1450143/103343791-282fd680-4a8d-11eb-82bd-c068ac1ad293.png)
-Alternative firmware/gateware for the SDS1104X-E Scope:
-![enter image description here](https://user-images.githubusercontent.com/1450143/124901562-6977e480-dfe2-11eb-9071-4344d1146968.png)
-HBM2 test infrastructure on Forest Kitten 33:
-![enter image description here](https://user-images.githubusercontent.com/1450143/124902018-d4c1b680-dfe2-11eb-89c4-8b498605c34d.png)
-
-Recent systems built with LiteX and documented the same way: [TriXium](https://github.com/enjoy-digital/trixium) (ternary LLMs decoded on FPGA cards), [LiteX-M2SDR](https://github.com/enjoy-digital/litex_m2sdr) (an M.2 software defined radio), [USB3-PIPE](https://github.com/enjoy-digital/usb3_pipe) (USB 3.0 without external chip), [LiteX-WR-NIC](https://github.com/enjoy-digital/litex_wr_nic) (a White Rabbit NIC). To discover more products/projects built with LiteX, visit the [projects page](Projects).
-
-# Sponsors/Partners
-
-A huge shoutout to our awesome industrial clients who have given us the green light to incorporate some of the developments we initially created for them directly into LiteX! These innovative developments often provide the building blocks for the features that the wider community can then use and improve upon. Your support has been instrumental for the project, and we are incredibly grateful for your partnership. Thanks!
-
-# Papers, Presentations, Tutorials, Links
-
-**FPGA lessons/tutorials:** https://github.com/litex-hub/fpga_101 (and the [Tutorials and resources](Tutorials-Resources) page).
-
-**Migen tutorial:** https://m-labs.hk/migen/manual
-
-**OSDA 2019 paper/slides:** https://osda.gitlab.io/19/1.1.pdf, https://osda.gitlab.io/19/1.1-slides.pdf
-
-**Linux on LiteX-Vexriscv:** https://github.com/litex-hub/linux-on-litex-vexriscv
-
-**LiteX vs. Vivado First Impressions:** https://www.bunniestudios.com/blog/?p=5018
-
-**35C3 - Snakes and Rabbits - How CCC shaped an open hardware success:** https://www.youtube.com/watch?v=AlmVxR0417c
-
-**Tim has too many projects - LatchUp Edition:** https://www.youtube.com/watch?v=v7WrTmexod0
-
-# Sub-packages
-
-**litex.gen:** specific or experimental modules to generate HDL that are not integrated in Migen.
-
-**litex.build:** tools to build FPGA bitstreams (interface to vendor and open-source toolchains) and to simulate HDL code or full SoCs.
-
-**litex.soc:** definitions/modules to build cores (buses, CSRs, streams), the cores, the CPUs, the SoC builder and the software (BIOS, libraries).
-
-**litex.tools:** the host tools (`litex_term`, `litex_server`, `litex_cli`, `litex_sim`, generators and exporters).
-
-# Quick start guide
-
-```sh
-python3 -m venv ~/litex-venv && source ~/litex-venv/bin/activate
-wget https://raw.githubusercontent.com/enjoy-digital/litex/master/litex_setup.py
-chmod +x litex_setup.py
-./litex_setup.py --init --install --config=standard   # Migen, LiteX, the cores, the boards, the CPUs
-./litex_setup.py --gcc=riscv                           # the RISC-V compiler for the BIOS and software
-pip3 install meson ninja
-litex_sim --cpu-type=vexriscv                          # a SoC in Verilator, no board needed
-```
-
-The complete guide (toolchains, boards, updates, troubleshooting): [Installation](Installation).
-
-# Community
-
-<p align="center"><img src="https://raw.githubusercontent.com/enjoy-digital/litex/master/doc/litex-hub.png" width="400"></p>
-
-Over the years a friendly community has grown around LiteX and the ecosystem of cores. Feedbacks and contributions have already greatly improved the project, EnjoyDigital still leads the development but it is now a community project and collaborative projects created around/with LiteX can be found at https://github.com/litex-hub.
-
-# Contact
-
-E-mail: florent@enjoy-digital.fr
+Have fun! :wink:
+<!-- readme:end -->
