@@ -8,12 +8,11 @@
 
 # Welcome to LiteX!
 
-
-The LiteX framework provides a convenient and efficient infrastructure to create FPGA Cores/SoCs, to explore various digital design architectures and create [full FPGA based  systems](https://github.com/enjoy-digital/litex/wiki/Projects).
+The LiteX framework provides a convenient and efficient infrastructure to create FPGA Cores/SoCs, to explore various digital design architectures and create [full FPGA based  systems](Projects).
 
 **LiteX SoC builder framework quick tour/overview: [Slides](https://docs.google.com/presentation/d/1mQOWqgmyQxpjLAzFwCulqgkp0TuxmaIDYp5iUfPqqIk/edit?usp=sharing)**
 
-**Want to get started and/or looking for documentation? Make sure to visit the [Wiki](https://github.com/enjoy-digital/litex/wiki)!**
+**Want to get started and/or looking for documentation? Make sure to visit the [Wiki](Home)!**
 
 **A question or want to get in touch? Join us on [Discord](https://discord.gg/PkJwjDbxeG) or on our IRC channel: [#litex at irc.libera.chat]**.
 
@@ -23,19 +22,18 @@ LiteX provides all the common components required to easily create an FPGA Core/
  - :heavy_check_mark: Complex cores through the ecosystem of cores: [LiteDRAM](https://github.com/enjoy-digital/litedram), [LitePCIe](https://github.com/enjoy-digital/litepcie), [LiteEth](https://github.com/enjoy-digital/liteeth), [LiteSATA](https://github.com/enjoy-digital/litesata), etc...
  - :heavy_check_mark: Various CPUs & ISAs: RISC-V, OpenRISC, LM32, Zynq, X86 (through a PCIe), etc...
  - :heavy_check_mark: Mixed languages support with VHDL/Verilog/(n)Migen/Spinal-HDL/etc... integration capabilities.
- - :heavy_check_mark: Powerful debug infrastructure through the various [bridges](https://github.com/enjoy-digital/litex/wiki/Use-Host-Bridge-to-control-debug-a-SoC) and [Litescope](https://github.com/enjoy-digital/litescope).
+ - :heavy_check_mark: Powerful debug infrastructure through the various [bridges](Use-Host-Bridge-to-control-debug-a-SoC) and [Litescope](https://github.com/enjoy-digital/litescope).
  - :heavy_check_mark: Direct/Fast simulation through [Verilator](https://www.veripool.org/verilator/).
  - :heavy_check_mark: Build backends for open-source and vendors toolchains.
  - :heavy_check_mark: And a lot more... :)
 
-By combining LiteX with the ecosystem of cores, creating complex SoCs becomes a lot easier than with traditional approaches while providing better portability and flexibility: Here is for example a Multi-core Linux Capable SoC based on VexRiscv-SMP CPU, LiteDRAM, LiteSATA built and integrated with LiteX, running on a cheap repurposed [Acorn CLE215+ Mining Board](https://github.com/enjoy-digital/litex/wiki/Use-LiteX-on-the-Acorn-CLE-215):
+By combining LiteX with the ecosystem of cores, creating complex SoCs becomes a lot easier than with traditional approaches while providing better portability and flexibility: Here is for example a Multi-core Linux Capable SoC based on VexRiscv-SMP CPU, LiteDRAM, LiteSATA built and integrated with LiteX, running on a cheap repurposed [Acorn CLE215+ Mining Board](Use-LiteX-on-the-Acorn-CLE-215):
 ![](https://user-images.githubusercontent.com/1450143/103343266-f8cc9a00-4a8b-11eb-9444-f02e1522a490.png)
 For more info, have a look at [Linux-on-LiteX-Vexriscv](https://github.com/litex-hub/linux-on-litex-vexriscv) project and try running Linux on your FPGA board!
 
 LiteX's digital logic is currently described with [Migen](https://github.com/m-labs/migen) which does not prevent users to create mixed language projects:
 - It's very common and easy to integrate VHDL/Verilog/SystemVerilog/nMigen/Spinal-HDL code in LiteX!
 - It's also very common to do the opposite and generate the LiteX design as a verilog file and integrate it in a traditional flow.
-
 
 LiteX was initially developed by [Enjoy-Digital](http://enjoy-digital.fr/) to create projects for clients (and we are still using it for that :)) and trying to take the different clients' requirements/needs consideration made, we think, the framework very flexible:
  - Some users only want to use it to easily interconnect their existing VHDL/Verilog/SV cores.
@@ -46,11 +44,11 @@ LiteX was initially developed by [Enjoy-Digital](http://enjoy-digital.fr/) to cr
 
 We are well aware that everyone has a different background, so it's up to you to pick the right approach with LiteX that will be convenient for you!
 
-To get started we encourage you to read the [wiki](https://github.com/enjoy-digital/litex/wiki).
+To get started we encourage you to read the [wiki](Home).
 
 You already have a FPGA board(s)? Visit [LiteX-Boards](https://github.com/litex-hub/litex-boards) to see if your board(s) is already supported!
 
-The framework is also far from perfect and we'll be happy to have your [feedback or/and contributions](https://github.com/enjoy-digital/litex/wiki/Feedback-Contribution-Support).
+The framework is also far from perfect and we'll be happy to have your [feedback or/and contributions](Feedback-Contribution-Support).
 
 Have fun! :wink:
 
@@ -101,13 +99,11 @@ Alternative firmware/gateware for the SDS1104X-E Scope:
 HBM2 test infrastructure on Forest Kitten 33:
 ![enter image description here](https://user-images.githubusercontent.com/1450143/124902018-d4c1b680-dfe2-11eb-89c4-8b498605c34d.png)
 
-To discover more products/projects built with LiteX, visit the [projects page](https://github.com/enjoy-digital/litex/wiki/Projects) on the Wiki.
+To discover more products/projects built with LiteX, visit the [projects page](Projects) on the Wiki.
 
 # Sponsors/Partners:
 
 A huge shoutout to our awesome industrial clients who have given us the green light to incorporate some of the developments we initially created for them directly into LiteX! These innovative developments often provide the building blocks for the features that the wider community can then use and improve upon. Your support has been instrumental for the project, and we are incredibly grateful for your partnership. Thanks!
-
-![](https://github.com/enjoy-digital/litex/assets/1450143/444d8fc2-3092-487c-b52f-bdd776b790a4.png)
 
 # Papers, Presentations, Tutorials, Links
 **FPGA lessons/tutorials:**
@@ -134,7 +130,6 @@ A huge shoutout to our awesome industrial clients who have given us the green li
 
 **Tim has to many projects - LatchUp Edition:**
 https://www.youtube.com/watch?v=v7WrTmexod0
-
 
 # Sub-packages
 **litex.gen**

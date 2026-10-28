@@ -3,7 +3,7 @@ There are already various possibilities to run Linux on a LiteX SoC or with Lite
 ## [Linux-on-LiteX-VexRiscv](https://github.com/litex-hub/linux-on-litex-vexriscv)
 <div>
 <img src="https://linuxgizmos.com/files/gsd_orangecrab_frontback.jpg" width="300">
-<img src="https://pbs.twimg.com/media/EM6jskWXUAAflwE.jpg" width="300">
+<img src="https://web.archive.org/web/20200205034350im_/https://pbs.twimg.com/media/EM6jskWXUAAflwE.jpg" width="300">
 </div>
  
  - Have an FPGA board with 32MB of RAM and want to test Linux on it? 
@@ -19,7 +19,6 @@ With recent improvements on VexRiscv SMP and SDCard support, it can even boot Li
 ![enter image description here](https://user-images.githubusercontent.com/1450143/89118966-96567a00-d4aa-11ea-9827-999a8ffd1444.jpg)
 
 ## [A Trustworthy, Libre, Self-Hosting 64bit RISC-V Linux Computer](http://www.contrib.andrew.cmu.edu/~somlo/BTCP/)
-<img src="http://www.contrib.andrew.cmu.edu/~somlo/BTCP/RocketLitexHi.png">
 
 Adding the [Rocket Chip](https://github.com/chipsalliance/rocket-chip) (64-bit RISC-V CPU) to the LiteX ecosystem, this project is capable of booting a *nearly* unmodified 64-bit upstream Linux kernel (with only the LiteEth network driver currently patched in).
 

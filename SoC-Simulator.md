@@ -14,7 +14,7 @@ litex_sim
 
 By default, this command creates an SoC simulation with a minimal configuration. You'll have a LiteX SoC with an integrated CPU (VexRiscv), main RAM, and ROM, and a UART for communication - just like a light version of a SoC you could run on actual hardware:
 
-<p align="center"><img src="https://github.com/enjoy-digital/litex/assets/1450143/67cd8911-f08e-4d9c-a9b0-3cc3adcef43b.png"></p>
+<p align="center"></p>
 
 ## Running Bare Metal Demo on LiteX Sim
 
@@ -39,7 +39,7 @@ Finally, initialize the RAM with the demo application and start the simulation:
 ````sh
 litex_sim --integrated-main-ram-size=0x10000 --cpu-type=vexriscv --ram-init=demo.bin
 ````
-<p align="center"><img src="https://github.com/enjoy-digital/litex/assets/1450143/c0b9b96d-fca8-4bae-b12b-81cb9c120583.png"></p>
+<p align="center"></p>
 
 ## Extending Simulation Capabilities with LiteX Sim
 

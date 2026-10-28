@@ -134,7 +134,7 @@ The BIOS will first try to load a `boot.json` file over TFTP that will provide t
 When `boot.json` is available on the TFTP (or when boot.json is invalid), the BIOS will fallback to `boot.bin`. So when only one binary is used, it could be simply named `boot.bin` and put on the TFTP, the BIOS will loaded it and will jump to default location (`RAM at 0x4000000`).
 
 Example of Linux ethernet boot on [Arty A7](https://store.digilentinc.com/arty-a7-artix-7-fpga-development-board-for-makers-and-hobbyists/) board:
-![enter image description here](https://cdn10.bigcommerce.com/s-7gavg/product_images/attribute_rule_images/6425_zoom_1527801259.png)
+![enter image description here](https://web.archive.org/web/20221207075844im_/https://cdn10.bigcommerce.com/s-7gavg/product_images/attribute_rule_images/6425_zoom_1527801259.png)
 
 ```bash
 --============== Boot ==================--
@@ -179,5 +179,5 @@ The BIOS supports loading files from FAT16/FAT32 partitions and boot scheme is s
 ![](https://pbs.twimg.com/media/EaPya68XgAEEKvB?format=png&name=small)
 
 Example of Linux SDCard boot on the [OrangeCrab](https://groupgets.com/campaigns/710-orangecrab):
-![OrangeCrab](https://raw.githubusercontent.com/gregdavill/OrangeCrab/main/documentation/hugo-files/static/r0.2/orangeCrab-1.jpg)
+![OrangeCrab](https://raw.githubusercontent.com/gregdavill/OrangeCrab/main/documentation/hugo-files/static/docs/r0.2/orangeCrab-1.jpg)
 [![asciicast](https://asciinema.org/a/cFQ7JRH96mgJNcuI0Ntey663H.svg)](https://asciinema.org/a/cFQ7JRH96mgJNcuI0Ntey663H)

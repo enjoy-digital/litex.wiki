@@ -1,7 +1,7 @@
 ## **Feedback / Contribution / Support**
 
 Feedback, contributions greatly help improving open-source projects and any contribution to LiteX is welcome:
-- You create a design with LiteX, **it works** and you are happy with it?  Please **let us know**, we could list it as a [useful resource](https://github.com/enjoy-digital/litex/wiki/Tutorials-Resources#useful-resources)! It could be used as an example and help other users.
+- You create a design with LiteX, **it works** and you are happy with it?  Please **let us know**, we could list it as a [useful resource](Tutorials-Resources#useful-resources)! It could be used as an example and help other users.
 - You try to use LiteX but it **does not work**, we could certainly help if you create an **issue**, but please have a look at the list of **things we'll need to know** to be able to help you.
 - You've seen things that could be **improved** or have some **ideas** you think would be useful for the project? **Please share it with us**. If you don't feel confident enough to modify the code yourself, feel free to **create an issue describing your idea(s)** and describe how it could improve the project. If you think you are able to do the modification yourself, feel free to **try and create a Pull Request**. Even if this is not perfect, this would be welcomed and we will help you understand how you could eventually improve it or could do the modification for you. 
 - etc..
@@ -16,7 +16,7 @@ Please **just feel free to create an issue to share your idea with us**, if you 
 
 ## **How to create an issue when it does not work?**
 
-LiteX provides [tutorials](https://github.com/enjoy-digital/litex/wiki/Tutorials-Resources), examples of [projects](https://github.com/enjoy-digital/litex/wiki/Projects) and default [platforms/targets](https://github.com/litex-hub/litex-boards) for very various FPGA boards. These ones have been tested/validated and most of them covered by our CI. 
+LiteX provides [tutorials](Tutorials-Resources), examples of [projects](Projects) and default [platforms/targets](https://github.com/litex-hub/litex-boards) for very various FPGA boards. These ones have been tested/validated and most of them covered by our CI. 
 
 Since LiteX **possibilities are infinite**,  it's not possible for us to support or test all combinations. The codebase can have some wanted limitations (because we don't have a need for this yet and haven't implemented this combination) or issues that are not. FPGA are also constraints in size/speed and constraints can also come from there. We are happy to have your feedback on eventual issues/limitations you could have identified, but please consider that analyzing, fixing it or adding support new features requires a minimum amount of information and time, so if you want us to take time to look at the issue, please also **take a bit of your time to prepare the issue**, "**it does not work**" is **not enough** :) Quite often the solution to complex issues is in small details, having enough information from the start could avoid quite some back and forth in the communication and save days!
 

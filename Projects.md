@@ -27,13 +27,13 @@ Collections of projects with LiteX involved that could be useful for users to be
 
 The LiteX-Acorn-Baseboards are baseboards developed around the SQRL's Acorn board (or Nite/LiteFury) expanding their possibilities.
 <div>
-<img src="https://github.com/enjoy-digital/litex-acorn-baseboard/blob/master/hardware/acorn-baseboard-mini-proto.jpg" width="600">
+<img src="https://raw.githubusercontent.com/enjoy-digital/litex-acorn-baseboard/master/hardware/acorn-baseboard-mini-proto.jpg" width="600">
 </div>
 
 ## [Linux-on-LiteX-VexRiscv](https://github.com/litex-hub/linux-on-litex-vexriscv)
 <div>
 <img src="https://linuxgizmos.com/files/gsd_orangecrab_frontback.jpg" width="300">
-<img src="https://pbs.twimg.com/media/ENtF6OWXUAEwlA7.jpg" width="450">
+<img src="https://web.archive.org/web/20200113121328im_/https://pbs.twimg.com/media/ENtF6OWXUAEwlA7.jpg" width="450">
 </div>
  
  - Have an FPGA board with 32MB of RAM and want to test Linux on it? 
@@ -57,12 +57,11 @@ The [official SoC](https://github.com/AlphamaxMedia/netv2-fpga) is doing an over
 The [libre SoC](https://github.com/enjoy-digital/netv2) makes use of the PCIe Gen2 X4 connector of the board with [LitePCIe](https://github.com/enjoy-digital/litepcie) to create a HDMI capture/playback device.
 
 ## [Fomu](https://www.crowdsupply.com/sutajio-kosagi/fomu)
-<img src="https://www.crowdsupply.com/img/9023/updated-fomu-penny_png_project-body.jpg" width="600">
+<img src="https://web.archive.org/web/20211212031954im_/https://www.crowdsupply.com/img/9023/updated-fomu-penny_png_project-body.jpg" width="600">
 
 The [Fomu](https://www.crowdsupply.com/sutajio-kosagi/fomu) is a tiny FPGA board that fits in your USB port. The SoC of the FPGA is built with LiteX,  a custom version of [VexRiscv](https://github.com/SpinalHDL/VexRiscv) CPU is used for the control and the [ValentyUSB](https://github.com/im-tomu/valentyusb) core allows the board to communicate with the Host computer and emulate various USB devices. Fomu demonstrates how iCE40 designs can be **tiny** and **powerful**: Fomu can run Micropython/Zephyr on its RISC-V CPU while allowing **software debug** over GDB and **gateware debug** over the USB bridge and is able to **reprogram itself** directly from USB with [Foboot](https://github.com/im-tomu/foboot). The [Fomu Workshop](https://workshop.fomu.im/en/latest/) workshop is also a great introduction to FPGA design.
 
 ## [A Trustworthy, Libre, Self-Hosting 64bit RISC-V Linux Computer](http://www.contrib.andrew.cmu.edu/~somlo/BTCP/)
-<img src="http://www.contrib.andrew.cmu.edu/~somlo/BTCP/RocketLitexHi.png">
 
 Adding the [Rocket Chip](https://github.com/chipsalliance/rocket-chip) (64-bit RISC-V CPU) to the LiteX ecosystem, this project is capable of booting a *nearly* unmodified 64-bit upstream Linux kernel (with only the LiteEth network driver currently patched in).
 
@@ -91,7 +90,6 @@ Current solutions for USB3 connectivity with an FPGA require the use of an exter
 <img src="https://github.com/enjoy-digital/pcie_analyzer/raw/master/doc/banner.jpg" width="600">
 
 The aim of this project is to create a PCIe interposer + FPGA capture board for PCIe signals capture and analysis with cheap hardware.
-
 
 ## [Chubby75](https://github.com/q3k/chubby75)
 <img src="https://github.com/q3k/chubby75/raw/master/5a-75b/images/cl-5a-75b-v61-front-annotated.jpg" width="600">

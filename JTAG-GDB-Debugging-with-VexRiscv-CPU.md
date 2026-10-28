@@ -5,7 +5,7 @@
 
 It is possible to use GDB with VexRiscv CPU on LiteX SoCs; this requires a specific  configuration of the CPU/SoC and a specific OpenOCD version:
  - A debug variant of VexRiscv CPU has to be used (`+debug`).
- - A [LiteX bridge](https://github.com/enjoy-digital/litex/wiki/Use-Host-Bridge-to-control-debug-a-SoC) has to be added to the SoC to provides a Host <-> FPGA bridge used to tunnel GDB.
+ - A [LiteX bridge](Use-Host-Bridge-to-control-debug-a-SoC) has to be added to the SoC to provides a Host <-> FPGA bridge used to tunnel GDB.
  - A specific version of [OpenOCD](https://github.com/SpinalHDL/openocd_riscv) from SpinalHDL.
 
 One of the advantage of tunneling GDB over a LiteX bridge is that LiteX-Term and Python scripts can still be used during GDB debug with a single bridge, enabling MMAP writes/reads and LiteScope captures during the GDB session.
@@ -21,7 +21,7 @@ or by setting directly `cpu_variant` of `SoCCore`.
  [> Adding a LiteX bridge
 -------------------------
 
-To tunnel the GDB, a LiteX bridge has to be setup on the SoC. Visiting this [wiki page](https://github.com/enjoy-digital/litex/wiki/Use-Host-Bridge-to-control-debug-a-SoC) will show the different possibilities.
+To tunnel the GDB, a LiteX bridge has to be setup on the SoC. Visiting this [wiki page](Use-Host-Bridge-to-control-debug-a-SoC) will show the different possibilities.
 
 In most cases, tunneling over UART is the more convenient.  This can be enabled on targets by switching the UART to the Crossover mode and enabling UARTBone. This can be done directly on targets with:
 
@@ -43,7 +43,6 @@ This can be retrieved/compiled with:
     ./bootstrap
     ./configure --enable-dummy
     make
-
 
  [> Example
 -----------

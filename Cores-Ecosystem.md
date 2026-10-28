@@ -4,7 +4,6 @@ Welcome to the LiteX Cores Ecosystem, a comprehensive repository of diverse hard
 
 Our ecosystem also includes LiteSATA, LiteSDCard, LiteICLink, LiteJESD204B, LiteSPI, LiteHyperBus, and LiteScope, each serving specialized functions. To understand more about each core's build status, supported standards, and hardware compatibility, please refer to the tables below. Your journey into efficient and advanced hardware development starts here!
 
-
 | **[LiteDRAM](http://github.com/enjoy-digital/litedram)** | |
 | ----------------------|-------------------------------------------------------------------------------|
 | Build Status          | ![](https://github.com/enjoy-digital/litedram/workflows/ci/badge.svg)         |

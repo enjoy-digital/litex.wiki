@@ -65,7 +65,6 @@ $ litex_server --jtag
 ```
 Tadaaa! Here is your JTAG-to-AXI equivalent :)
 
-
 # Add an Ethernet bridge to your SoC:
 Another very convenient way to debug a SoC is to add an Ethernet Bridge to it this allows debugging your SoC over your local ethernet network and provide better speeds.
 

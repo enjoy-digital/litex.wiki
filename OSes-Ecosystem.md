@@ -25,5 +25,4 @@ For more sophisticated applications, you can take advantage of LiteX's support f
 - [Linux-on-LiteX-VexRiscv](https://github.com/litex-hub/linux-on-litex-vexriscv)
 - [Linux-on-LiteX-Rocket](https://github.com/litex-hub/linux-on-litex-rocket)
 
-
 For more information on each operating system, please refer to their individual project pages. Whether you're starting a new project or looking to integrate LiteX into your existing workflow, our ecosystem is designed to offer you the flexibility you need.

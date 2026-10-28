@@ -1,6 +1,6 @@
 LiteX can create SoCs with or without CPU. Some simple SoCs don’t use any CPU (bridging SoCs for example), some SoCs use a CPU but external to the FPGA (PCIe SoCs for example where the CPU is directly the CPU of the Host machine) but in most of the cases the SoC embedded a "Soft CPU" to control the system and/or ease splitting tasks between software/hardware.
 
-# [Hard CPUs page](https://github.com/enjoy-digital/litex/wiki/Hard-core-CPUs)
+# [Hard CPUs page](Hard-core-CPUs)
 
 # Summary of Soft CPUs
 
@@ -143,7 +143,6 @@ This target enables **all** features of each CPU.
  * rocket
  * vexriscv
 
-
 ## `linux`
 
 This target enables CPU features such as MMU that are required to get Linux booting.
@@ -194,7 +193,6 @@ The `fpu` extension enables a floating point acceleration unit.
 
  * cv32e40p
  * mor1kx
-
 
 ---
 

@@ -7,7 +7,7 @@ This guide explores how to leverage JTAG debugging with LiteX for RISC-V CPUs su
 - [GDB with RISC-V](#gdb-with-risc-v)
 - [Debugging in LiteX Simulation](#debugging-in-litex-simulation)
 - [Debugging on Physical Hardware with an External USB/JTAG Cable](#debugging-on-physical-hardware-with-an-external-usbjtag-cable)
-- [Debugging on Physical Hardware Directly Through BSCANE2 JTAG Primitive](#debugging-on-physical-hardware-directly-through-bscane2-jtag)
+- [Debugging on Physical Hardware Directly Through BSCANE2 JTAG Primitive](#debugging-on-physical-hardware-directly-through-bscane2-jtag-primitive)
 
 ## GDB with RISC-V
 
@@ -219,7 +219,7 @@ Finally, connect GDB to the OpenOCD server to start debugging the FPGA. Use the 
 gdb-multiarch -q demo/demo.elf -ex "target extended-remote localhost:3333"
 ```
 
-## Debugging on Physical Hardware directly though BSCANE2 JTAG primitive
+## Debugging on Physical Hardware directly through BSCANE2 JTAG primitive
 
 Want to go even further an external USB/JTAG cable, we also got you covered :)
 

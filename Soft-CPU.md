@@ -1,1 +1,1 @@
-Moved to [[CPUs]].
+Moved to [CPUs](CPUs).

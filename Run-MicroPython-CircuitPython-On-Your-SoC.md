@@ -16,7 +16,7 @@ Supported features:
 Setting up LiteX
 -------------------
 
-To install LiteX, please follow the [LiteX installation guide](https://github.com/enjoy-digital/litex/wiki/Installation).
+To install LiteX, please follow the [LiteX installation guide](Installation).
 
 Building your LiteX target
 -------------------------------
@@ -51,4 +51,4 @@ $ cp build/firmware.bin /tftpboot/boot.bin
 ```
 And just let LiteX boot from it!...
 
-..or use one of the other available boot methods described at https://github.com/enjoy-digital/litex/wiki/Load-Application-Code-To-CPU
+..or use one of the other available boot methods described in [Load Application Code To CPU](Load-Application-Code-To-CPU)

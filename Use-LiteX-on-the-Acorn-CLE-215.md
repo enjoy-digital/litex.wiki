@@ -46,7 +46,7 @@ You can now mount the cable adapters on the board and the board on the PCIe adap
 ![enter image description here](https://user-images.githubusercontent.com/1450143/101598489-8884a880-39f8-11eb-8bcc-280461db326d.JPG)
 ![enter image description here](https://user-images.githubusercontent.com/1450143/101598810-02b52d00-39f9-11eb-93bb-ede1a8e1a327.JPG)
 
-If not already done, make sure to install LiteX by following the [LiteX installation guide](https://github.com/enjoy-digital/litex/wiki/Installation) and you are ready to use LiteX your board!
+If not already done, make sure to install LiteX by following the [LiteX installation guide](Installation) and you are ready to use LiteX your board!
 
 # Make a SATA Adapter (optional)
 
@@ -67,7 +67,7 @@ You are now ready to use LiteX on your board, let's first run a classical LiteX 
 
 This will build a LiteX SoC with CPU/ROM/SRAM/DDR3 and load if to the board. At the end of the build you should see the LiteX BIOS prompt and be able to interact with it.
 
-You can explore the [LiteX wiki](https://github.com/enjoy-digital/litex/wiki) or [LiteX-Boards](https://github.com/litex-hub/litex-boards) to discover what can already be done and play with it.
+You can explore the [LiteX wiki](Home) or [LiteX-Boards](https://github.com/litex-hub/litex-boards) to discover what can already be done and play with it.
 
 # Run Linux-on-LiteX-VexRiscv example
 
@@ -95,7 +95,7 @@ And you should see linux booting:
 
 ![enter image description here](https://user-images.githubusercontent.com/1450143/101607488-f636d180-3a04-11eb-9002-2d6ee301a1ff.jpeg)
 
-Since the SoC integrates LiteSATA, it's also possible to boot over SATA with the optional SATA adapter, you can copy the Linux images directly to the SATA drive by following [this guide](https://github.com/enjoy-digital/litex/wiki/Load-Application-Code-To-CPU#sdcardsata-boot), plug the SATA drive and should see the system booting directly from SATA.
+Since the SoC integrates LiteSATA, it's also possible to boot over SATA with the optional SATA adapter, you can copy the Linux images directly to the SATA drive by following [this guide](Load-Application-Code-To-CPU#sdcardsata-boot), plug the SATA drive and should see the system booting directly from SATA.
 
 # Acorn Giveaway
 ![https://user-images.githubusercontent.com/1450143/144005083-9dc62efa-a875-4abd-a3f5-4129e34267d2.png](https://user-images.githubusercontent.com/1450143/144005083-9dc62efa-a875-4abd-a3f5-4129e34267d2.png)

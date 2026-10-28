@@ -3,7 +3,7 @@
 
 To give a bit of context/history, Migen DSL has been around since 2012 and we have been involved in its development since then while also working on LiteX and creating the ecosystem of cores.
 
-Since 2012, LiteX has been used to create very various FPGA based systems for [open-source and commercial projects](https://github.com/enjoy-digital/litex/wiki/Projects) and most of the codebase is currently tightly linked to Migen since written with its DSL. Most of these projects are still maintained and can't for now justify a complete rewrite.
+Since 2012, LiteX has been used to create very various FPGA based systems for [open-source and commercial projects](Projects) and most of the codebase is currently tightly linked to Migen since written with its DSL. Most of these projects are still maintained and can't for now justify a complete rewrite.
 
 Amaranth has been developed since 2018, several years after the initial LiteX development, and is revisiting/improving some of the concepts introduced by Migen.  Switching the DSL used by LiteX needs to be prepared and will require hard work, time (and/or money :))... and we are still evaluating if it's worth switching to Amaranth or have our own DSL.
 
