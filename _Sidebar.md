@@ -8,6 +8,7 @@
   * [4. Control it from the host](Host-Bridges)
   * [5. Look inside with LiteScope](Use-LiteScope-To-Debug-A-SoC)
   * [6. Debug the CPU with GDB](Debug-With-GDB)
+  * [Debug a SoC on hardware](Debug-A-SoC-On-Hardware)
 * Build your SoC
   * [Add a new board](Add-A-New-Board)
   * [Add a new core](Add-A-New-Core)
