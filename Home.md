@@ -15,6 +15,8 @@ The LiteX framework provides a convenient and efficient infrastructure to create
 
 **Want development notes from building FPGA SoCs with LiteX? Visit the [LiteX Notes blog](https://enjoy-digital.github.io/)!**
 
+**Working with an AI agent? LiteX is agent-ready: an `AGENTS.md` in every repository of the ecosystem, an MCP server (`litex_mcp`) to drive a SoC and agent skills (a Claude Code plugin): see [LiteX for AI agents](LiteX-for-AI-Agents).**
+
 **A question or want to get in touch? Join us on [Discord](https://discord.gg/PkJwjDbxeG) or on our IRC channel: [#litex at irc.libera.chat]**.
 
 LiteX provides all the common components required to easily create an FPGA Core/SoC:
@@ -132,5 +134,5 @@ We share this project under a permissive BSD 2-Clause License, inspired by our f
 | **How LiteX works** | [The LiteX approach](LiteX-Approach), [SoC builder](SoC-builder), [Choosing a CPU](Choosing-A-CPU), [Wishbone](Wishbone-Bus) / [AXI](AXI-Bus) / [CSR](CSR-Bus) buses, [Streams](Streams), [Verilog to LiteX](LiteX-for-Hardware-Engineers) |
 | **Reference** | [CPUs](CPUs), [Hard core CPUs](Hard-core-CPUs), [SoC builder reference](SoC-Builder-Reference), [Cores](Cores), [Cores ecosystem](Cores-Ecosystem), [Build backends](Build-Backends), [Tools](Tools), [SoC documentation](SoC-Documentation) |
 | **Projects and community** | [Projects](Projects), [Tutorials and resources](Tutorials-Resources), [Feedback, contribution, support](Feedback-Contribution-Support), [Contributing to the wiki](Contributing-to-the-Wiki) |
-| **For AI agents** | [LiteX for AI agents](LiteX-for-AI-Agents) |
+| **For AI agents** | [LiteX for AI agents](LiteX-for-AI-Agents), [Debugging guide template](Debugging-Guide-Template), [llms.txt](https://raw.githubusercontent.com/wiki/enjoy-digital/litex/llms.txt) |
 <!-- readme:end -->

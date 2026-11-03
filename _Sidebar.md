@@ -9,6 +9,7 @@
   * [5. Look inside with LiteScope](Use-LiteScope-To-Debug-A-SoC)
   * [6. Debug the CPU with GDB](Debug-With-GDB)
   * [Debug a SoC on hardware](Debug-A-SoC-On-Hardware)
+  * [Debugging guide template](Debugging-Guide-Template)
 * Build your SoC
   * [Add a new board](Add-A-New-Board)
   * [Add a new core](Add-A-New-Core)
